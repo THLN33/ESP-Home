@@ -1,0 +1,51 @@
+# Board: Espressif ESP32-C6-DevKitM-1 (Espressif)
+# Definition: definitions/boards/esp32-c6-devkitm-1/manifest.yaml
+
+esphome:
+  name: test-esp32c6-thread
+  friendly_name: test ESP32C6 Thread
+
+esp32:
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: "...."
+
+ota:
+  - platform: esphome
+    password: !secret MySecretKey
+
+network:
+  enable_ipv6: true
+
+openthread:
+  tlv: ...
+
+light:
+  - platform: status_led
+    name: "LED Bleue"    
+    pin: GPIO15
+  
+  - platform: esp32_rmt_led_strip
+    rgb_order: GRB
+    pin: GPIO08
+    num_leds: 1
+    chipset: ws2812
+    name: "LED RGB"     
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO09
+      mode:
+        input: true
+      inverted: true
+    name: "BP BOOT"
+    filters:
+      - delayed_off: 20ms
